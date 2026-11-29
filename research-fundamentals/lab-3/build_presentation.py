@@ -212,7 +212,7 @@ tf.clear()
 for i, line in enumerate([
     "Liang et al., ACM CCS 2024",
     "Method: HCache · Experiment: Tranco Top 1,000",
-    "Report: [your name], [group]",
+    "Presenter: Комаров Александр Евгеньевич, 6114-100503D",
 ]):
     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
     r = p.add_run()

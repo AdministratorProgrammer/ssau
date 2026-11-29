@@ -28,5 +28,5 @@ There are no `Adapted from` captions and no arrow glyphs; all arrows are shapes.
 
 Run the Zotero scripts only when Zotero is fully closed; each creates a backup.
 
-Before submitting: replace `[имя], [группа]` / `[your name], [group]` on slide 1,
-get peer review, then save the revised deck as `..._final.pptx`.
+Title slide is filled in: Комаров Александр Евгеньевич, 6114-100503D.
+Before submitting: get peer review, then save the revised deck as `..._final.pptx`.
