@@ -125,6 +125,15 @@ def arrow(slide, x1, y1, x2, y2):
     return connector(slide, x1, y1, x2, y2, arrow=True)
 
 
+def dotted(slide, x1, y1, x2, y2, color=GRID, width=1):
+    c = connector(slide, x1, y1, x2, y2, color=color, width=width)
+    ln = c.line._get_or_add_ln()
+    dash = OxmlElement("a:prstDash")
+    dash.set("val", "sysDot")
+    ln.append(dash)
+    return c
+
+
 def txt(slide, x, y, w, h, value, size=17, bold=False, color=DARK,
         align=PP_ALIGN.LEFT, font=FONT, valign=MSO_ANCHOR.TOP, spacing=1.08):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -228,13 +237,20 @@ notes(s, "This presentation describes the HCache study published at ACM CCS "
 # 2 — Roadmap (Title and Content)
 # ===========================================================================
 s = add_slide(1, "Roadmap", 2)
-set_placeholder(s, 1, BODY_L, BODY_T, BODY_W, BODY_H, [
-    "Introduction: problem and research gap  (slides 3–4)",
-    "Methodology: core idea and HCache  (slides 5–7)",
-    "Measurement study and findings  (slides 8–10)",
-    "Threat analysis, discussion and mitigation  (slide 11)",
-    "Conclusion  (slide 12)",
-], size=19, spacing=14)
+road = [
+    ("Introduction: problem and research gap", "3–4"),
+    ("Methodology: core idea and HCache", "5–7"),
+    ("Measurement study and findings", "8–10"),
+    ("Threat analysis, discussion and mitigation", "11"),
+    ("Conclusion", "12"),
+]
+y = 1.72
+for label, pages in road:
+    txt(s, 1.00, y, 8.15, 0.40, label, size=18, color=DARK)
+    dotted(s, 9.35, y + 0.22, 11.35, y + 0.22)
+    txt(s, 11.45, y, 0.80, 0.36, pages, size=13, bold=True,
+        color=BLUE, align=PP_ALIGN.RIGHT)
+    y += 0.92
 notes(s, "The talk follows the structure of the paper: problem, method, "
          "measurement, discussion and conclusion.")
 

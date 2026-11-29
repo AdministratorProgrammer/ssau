@@ -25,6 +25,8 @@ There are no `Adapted from` captions and no arrow glyphs; all arrows are shapes.
 - `fix_zotero_duplicate_annotations.py` — copies those 14 highlights to the
   duplicate copy of the article in Zotero (run only with Zotero closed).
 - `zotero_annotations_report.md` — list of all highlights and their comments.
+- `report_script_ru.md` — full Russian speaker script with timing and a short
+  explanation of the topic.
 
 Run the Zotero scripts only when Zotero is fully closed; each creates a backup.
 
